@@ -1,0 +1,136 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: nutrisafe-mysql
+    restart: always
+    ports:
+      - "3309:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-changeme_in_production}
+    volumes:
+      - ./mysql-init:/docker-entrypoint-initdb.d
+    networks:
+      - nutrisafe-net
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: nutrisafe-ai-service
+    ports:
+      - "9002:9000"
+    environment:
+      - NVIDIA_API_KEY=${NVIDIA_API_KEY:-}
+      - LLAMA_VISION_MODEL=${LLAMA_VISION_MODEL:-meta/llama-3.2-90b-vision-instruct}
+      - NEMOTRON_MODEL=${NEMOTRON_MODEL:-meta/llama-3.3-70b-instruct}
+      - A2C_WEIGHTS_PATH=a2c_weights.pth
+    networks:
+      - nutrisafe-net
+
+  laravel-admin:
+    build:
+      context: ./laravel-admin
+      dockerfile: Dockerfile
+    container_name: nutrisafe-laravel-admin
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      - APP_ENV=${LARAVEL_APP_ENV:-local}
+      - APP_KEY=${LARAVEL_APP_KEY}
+      - APP_DEBUG=${LARAVEL_APP_DEBUG:-false}
+      - APP_URL=http://localhost:8000
+      - DB_CONNECTION=sqlite
+      - DB_DATABASE=/app/database/database.sqlite
+      - RUNNING_IN_DOCKER=true
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-change_me_in_production}
+    volumes:
+      - ./laravel-admin:/app
+      - /app/vendor
+    networks:
+      - nutrisafe-net
+
+  golang-api:
+    build:
+      context: ./golang-api
+      dockerfile: Dockerfile
+    container_name: nutrisafe-golang-api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+      - laravel-admin
+      - ai-service
+    environment:
+      - PORT=8080
+      - LARAVEL_CONTROL_PLANE_URL=http://laravel-admin:8000
+      - PYTHON_AI_URL=http://ai-service:9000
+      - OSRM_BASE_URL=http://host.docker.internal:5000
+      - RUNNING_IN_DOCKER=true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - nutrisafe-net
+
+  vue-dashboard:
+    build:
+      context: ./vue-dashboard
+      dockerfile: Dockerfile
+    container_name: nutrisafe-vue-dashboard
+    ports:
+      - "5173:5173"
+    depends_on:
+      - golang-api
+    # DYNAMIC IP: tidak perlu VITE_API_URL karena Vue otomatis pakai window.location.hostname:8080
+    volumes:
+      - ./vue-dashboard:/app
+      - /app/node_modules
+    networks:
+      - nutrisafe-net
+
+  tileserver:
+    image: maptiler/tileserver-gl:v3.1.1
+    container_name: nutrisafe-tileserver
+    restart: always
+    ports:
+      - "8090:80"
+    volumes:
+      - ./tileserver-data:/data
+    networks:
+      - nutrisafe-net
+
+  laravel-reverb:
+    build:
+      context: ./laravel-admin
+      dockerfile: Dockerfile
+    container_name: nutrisafe-laravel-reverb
+    ports:
+      - "8001:8001"
+    depends_on:
+      - laravel-admin
+    environment:
+      - APP_ENV=${LARAVEL_APP_ENV:-local}
+      - APP_KEY=${LARAVEL_APP_KEY}
+      - BROADCAST_CONNECTION=reverb
+      - REVERB_APP_ID=${REVERB_APP_ID:-nutrisafe_app}
+      - REVERB_APP_KEY=${REVERB_APP_KEY:-nutrisafe_key}
+      - REVERB_APP_SECRET=${REVERB_APP_SECRET:-nutrisafe_secret}
+      - REVERB_HOST=0.0.0.0
+      - REVERB_PORT=8001
+      - REVERB_SCHEME=http
+      - RUNNING_IN_DOCKER=true
+      - DB_CONNECTION=sqlite
+      - DB_DATABASE=/app/database/database.sqlite
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-change_me_in_production}
+    volumes:
+      - ./laravel-admin:/app
+    command: php artisan reverb:start --host=0.0.0.0 --port=8001
+    networks:
+      - nutrisafe-net
+
+networks:
+  nutrisafe-net:
+    driver: bridge

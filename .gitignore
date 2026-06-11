@@ -1,0 +1,85 @@
+# ============================================
+# Git Ignore — delivery-agent-web-developer
+# ============================================
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+*/.env
+golang-api/.env
+laravel-admin/.env
+
+# AI weights & Cache
+ai-service/a2c_weights.pth
+.cache/
+.npm/
+
+# GIS & Map Data (Large Files)
+tileserver-data/
+osrm-data/
+*.osm.pbf
+*.mbtiles
+
+# SQLite Databases & Temp DBs
+*.sqlite
+*.sqlite-journal
+*.db
+laravel-admin/database/database.sqlite
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDEs & Editors
+.idea/
+.vscode/
+.expo/
+*.swp
+*.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Node / JS Dependencies & Logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.expo-shared/
+.expo/
+
+# Python Cache & Virtual Envs
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+.venv/
+venv/
+ai-service/.venv/
+
+# Go Executables & Binaries
+*.exe
+*.test
+*.prof
+golang-api/main
+golang-api/main.exe
+golang-api/main_test.exe
+golang-api/golang-api.exe
+
+# Laravel Specific
+laravel-admin/vendor/
+laravel-admin/storage/framework/
+laravel-admin/storage/logs/
+laravel-admin/bootstrap/cache/*
+laravel-admin/public/storage
+laravel-admin/storage/oauth-*.key
+
+# Non-production Markdown / Helpers / Backups
+/*.md
+!/README.md
+*.log

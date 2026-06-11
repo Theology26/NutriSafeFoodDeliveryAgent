@@ -1,0 +1,21 @@
+======================================================================
+MBG Smart Logistics - A2C Training Summary
+======================================================================
+Training Date     : 2026-06-10 19:08:01
+Total Episodes    : 8500
+Training Time     : 2.8 minutes
+Best Val Reward   : -28.58
+Device            : cuda
+
+Hyperparameters:
+  Learning Rate   : 0.001
+  Gamma           : 0.99
+  Entropy Coef    : 0.01
+  Value Coef      : 0.5
+
+Output Files:
+  a2c_weights.pth        - Final weights (app.py compatible)
+  a2c_best.pth         - Best validation weights
+  checkpoints/           - Periodic checkpoints
+  training_history.json  - Full training metrics (JSON)
+======================================================================

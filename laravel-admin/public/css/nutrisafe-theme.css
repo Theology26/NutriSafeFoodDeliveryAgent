@@ -1,0 +1,112 @@
+/* NutriSafe SuperAdmin Theme Override */
+
+body, .fi-body {
+    background: #FAFAF5 !important;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Sidebar */
+.fi-sidebar {
+    background: #FFFFFF !important;
+    border-right: 1px solid #E2E8F0 !important;
+}
+
+.fi-sidebar-nav-item {
+    border-radius: 10px !important;
+    margin-bottom: 2px !important;
+}
+
+.fi-sidebar-nav-item:hover {
+    background: #F0F9FF !important;
+}
+
+.fi-sidebar-nav-item-active {
+    background: #E0F2FE !important;
+}
+
+/* Topbar */
+.fi-topbar {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+}
+
+/* Cards */
+.fi-section, .fi-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+}
+
+/* Primary button */
+.fi-btn-primary, [data-fi-primary-button] {
+    background: linear-gradient(135deg, #0077B6, #00B4D8) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 8px rgba(0,119,182,0.25) !important;
+}
+
+/* Inputs */
+.fi-input, .fi-select-input {
+    border-radius: 10px !important;
+    border-color: #E2E8F0 !important;
+}
+
+.fi-input:focus-within, .fi-select-input:focus-within {
+    border-color: #0077B6 !important;
+    box-shadow: 0 0 0 3px rgba(0,119,182,0.1) !important;
+}
+
+/* Tables */
+.fi-ta-table {
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    border: 1px solid #E2E8F0 !important;
+}
+
+.fi-ta-row:hover {
+    background: #F8FAFC !important;
+}
+
+.fi-ta-header {
+    background: #F8FAFC !important;
+}
+
+/* Login page background */
+.fi-simple-page {
+    background: #FAFAF5 !important;
+}
+
+/* Stats cards */
+.fi-wi-stats-overview-stat {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 14px !important;
+}
+
+/* Modal */
+.fi-modal-window {
+    border-radius: 16px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12) !important;
+}
+
+/* Dropdown */
+.fi-dropdown-panel {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08) !important;
+}
+
+/* Badge */
+.fi-badge {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }

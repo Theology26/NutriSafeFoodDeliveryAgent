@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "NutriSafe Mobile",
+    "slug": "nutrisafe-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "sdkVersion": "54.0.0",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FAFAF5"
+    },
+    "scheme": "nutrisafe",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nutrisafe.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "NutriSafe uses camera to scan inventory receipts via Vision AI.",
+        "NSLocationWhenInUseUsageDescription": "NutriSafe uses your location for courier GPS tracking."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundColor": "#FAFAF5"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ],
+      "package": "com.nutrisafe.mobile"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow NutriSafe to access your camera to scan delivery receipts."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow NutriSafe to use your location for courier tracking."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

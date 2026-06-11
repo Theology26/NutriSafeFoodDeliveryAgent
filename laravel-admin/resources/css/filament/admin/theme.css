@@ -1,0 +1,275 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@config './tailwind.config.js';
+
+@layer base {
+    :root {
+        --primary-50: #F0F9FF;
+        --primary-100: #E0F2FE;
+        --primary-200: #BAE6FD;
+        --primary-300: #7DD3FC;
+        --primary-400: #38BDF8;
+        --primary-500: #0077B6;
+        --primary-600: #006DA5;
+        --primary-700: #005F8E;
+        --primary-800: #004D73;
+        --primary-900: #003D5C;
+        --primary-950: #002A40;
+        color-scheme: light !important;
+    }
+
+    body {
+        background: #FAFAF5 !important;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        color: #1E293B !important;
+    }
+}
+
+@layer utilities {
+    /* Force all text visible on light backgrounds */
+    .fi-main, .fi-simple-page, .fi-sidebar,
+    .fi-main-content, .fi-page, .fi-page-content,
+    h1, h2, h3, h4, h5, h6, p, span, label, a, li, td, th,
+    .fi-section, .fi-card, .fi-widget,
+    .fi-wi-stats-overview-stat-label,
+    .fi-wi-stats-overview-stat-description,
+    .fi-wi-stats-overview-stat-extra-description,
+    .fi-ta-cell, .fi-ta-header-cell,
+    .fi-sidebar-nav-item-label,
+    .fi-sidebar-group-label,
+    .fi-topbar-brand-name,
+    .fi-fo-field-wrapper-label,
+    .fi-fo-field-wrapper-hint,
+    .fi-info-item-label, .fi-info-item-value,
+    .fi-section-header-heading, .fi-section-header-description {
+        color: #1E293B !important;
+    }
+
+    /* Sidebar styling */
+    .fi-sidebar {
+        background: #FFFFFF !important;
+        border-right: 1px solid #E2E8F0 !important;
+    }
+
+    .fi-sidebar-nav-item {
+        border-radius: 10px !important;
+        margin-bottom: 2px !important;
+        transition: all 0.15s ease !important;
+        color: #475569 !important;
+    }
+
+    .fi-sidebar-nav-item:hover {
+        background: #F0F9FF !important;
+        color: #0077B6 !important;
+    }
+
+    .fi-sidebar-nav-item-active,
+    .fi-sidebar-nav-item-active * {
+        background: #E0F2FE !important;
+        color: #0077B6 !important;
+        font-weight: 600 !important;
+    }
+
+    .fi-sidebar-group-label {
+        color: #94A3B8 !important;
+    }
+
+    /* Cards & Panels */
+    .fi-section, .fi-card {
+        background: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 14px !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    /* Header bar */
+    .fi-topbar {
+        background: #FFFFFF !important;
+        border-bottom: 1px solid #E2E8F0 !important;
+        backdrop-filter: blur(12px) !important;
+    }
+
+    .fi-topbar-brand-name {
+        color: #1E293B !important;
+    }
+
+    /* Primary buttons */
+    .fi-btn-primary {
+        background: linear-gradient(135deg, #0077B6, #00B4D8) !important;
+        border: none !important;
+        border-radius: 10px !important;
+        font-weight: 600 !important;
+        box-shadow: 0 2px 8px rgba(0, 119, 182, 0.25) !important;
+        transition: all 0.2s ease !important;
+    }
+
+    .fi-btn-primary,
+    .fi-btn-primary * {
+        color: #FFFFFF !important;
+    }
+
+    .fi-btn-primary:hover {
+        box-shadow: 0 4px 16px rgba(0, 119, 182, 0.35) !important;
+        transform: translateY(-1px) !important;
+    }
+
+    /* Non-primary button labels */
+    .fi-btn-label {
+        color: #1E293B !important;
+    }
+
+    /* Inputs */
+    .fi-input, input, select, textarea {
+        border-radius: 10px !important;
+        border-color: #E2E8F0 !important;
+        background: #FFFFFF !important;
+        color: #1E293B !important;
+        transition: all 0.15s ease !important;
+    }
+
+    .fi-input:focus, input:focus, select:focus, textarea:focus {
+        border-color: #0077B6 !important;
+        box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.1) !important;
+    }
+
+    input::placeholder, textarea::placeholder {
+        color: #94A3B8 !important;
+    }
+
+    /* Tables */
+    .fi-ta-table {
+        border-radius: 14px !important;
+        overflow: hidden !important;
+        border: 1px solid #E2E8F0 !important;
+    }
+
+    .fi-ta-cell, .fi-ta-header-cell, .fi-ta-header-cell-label {
+        color: #1E293B !important;
+    }
+
+    .fi-ta-row {
+        transition: background 0.1s ease !important;
+    }
+
+    .fi-ta-row:hover {
+        background: #F8FAFC !important;
+    }
+
+    .fi-ta-header {
+        background: #F8FAFC !important;
+        border-bottom: 1px solid #E2E8F0 !important;
+    }
+
+    /* Badge / Tags */
+    .fi-badge {
+        border-radius: 8px !important;
+        font-weight: 600 !important;
+        font-size: 11px !important;
+    }
+
+    /* Login page */
+    .fi-simple-page {
+        background: #FAFAF5 !important;
+    }
+
+    .fi-simple-page label,
+    .fi-simple-page h2,
+    .fi-simple-page p,
+    .fi-simple-page span,
+    .fi-simple-page a,
+    .fi-simple-page .fi-card * {
+        color: #1E293B !important;
+    }
+
+    /* Stats widgets */
+    .fi-wi-stats-overview-stat {
+        background: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 14px !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    .fi-wi-stats-overview-stat-description,
+    .fi-wi-stats-overview-stat-extra-description {
+        color: #64748B !important;
+    }
+
+    /* Notification area */
+    .fi-no-notification {
+        background: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 12px !important;
+    }
+
+    .fi-no-notification * {
+        color: #1E293B !important;
+    }
+
+    /* Dropdown menus */
+    .fi-dropdown-list {
+        background: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 12px !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .fi-dropdown-list-item-label,
+    .fi-dropdown-list * {
+        color: #1E293B !important;
+    }
+
+    /* Pagination */
+    .fi-pagination-item {
+        border-radius: 8px !important;
+        color: #475569 !important;
+    }
+
+    .fi-pagination-item-active {
+        background: #0077B6 !important;
+        color: #FFFFFF !important;
+    }
+
+    /* Modal / Dialog */
+    .fi-modal {
+        border-radius: 16px !important;
+        background: #FFFFFF !important;
+    }
+
+    .fi-modal *, .fi-modal-heading {
+        color: #1E293B !important;
+    }
+
+    /* Breadcrumbs */
+    .fi-breadcrumbs-item-label {
+        color: #475569 !important;
+    }
+
+    /* Form labels */
+    .fi-fo-field-wrapper-label {
+        color: #334155 !important;
+        font-weight: 600 !important;
+    }
+
+    .fi-fo-field-wrapper-hint {
+        color: #64748B !important;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #CBD5E1;
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #94A3B8;
+    }
+}
